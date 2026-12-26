@@ -1,7 +1,7 @@
 # Seed data you import yourself
 
-Nothing in this repo's packages writes to a CRM (hard rule 1 in
-`CLAUDE.md`). The files here are for the maintainer to load into their
+Nothing in this repo's packages writes to a CRM (see the ground
+rules in `CONTRIBUTING.md`). The files here are for the maintainer to load into their
 own Developer Edition org by hand, with the Salesforce CLI (`sf`).
 
 ## `contract-pagination.csv`: the child-pagination deal

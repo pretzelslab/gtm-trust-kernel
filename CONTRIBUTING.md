@@ -18,7 +18,7 @@ need org credentials and only read.
 
 ## Ground rules
 
-These come from [CLAUDE.md](CLAUDE.md), which governs the codebase:
+These govern the codebase:
 
 - **No new CRM write paths.** Writes go only through the proposal
   kernel's field allowlist, and the Salesforce adapter stays read-only.

@@ -4,7 +4,7 @@ Motivated by D5 (`packages/readiness/docs/metric-definitions.md`)
 cross-system joinability metrics. This note's design decisions are locked
 (2026-09-21) — every open question raised in the first draft has been
 resolved below. Nothing here is implemented: no adapter code, no mock, no
-tests exist yet. Per `CLAUDE.md` rule 4, the actual interface/
+tests exist yet. Under the repo's plan-first rule, the actual interface/
 implementation change based on this note still needs its own
 plan-and-wait pass before writing (see the separate D5-part-1 plan for
 that).

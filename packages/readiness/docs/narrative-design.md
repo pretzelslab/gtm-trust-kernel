@@ -51,7 +51,7 @@ Motivated by Phase E (the internal scope notes (not published); `docs/dev-log.md
 Known Gaps: "the LLM narrative pass, `report/narrative.ts` (Phase E), is
 still not built"). **Draft plan** — the decisions below are locked as in
 "agreed, to be built this way," but nothing is implemented: no code, no
-new dependency, no tests exist yet. Per root `CLAUDE.md` rule 4, each
+new dependency, no tests exist yet. Under the repo's plan-first rule, each
 commit below still gets its own plan-and-wait pass before writing, same
 as every other multi-file change in this repo.
 
@@ -79,7 +79,7 @@ out.
 
 1. **Input is `ReportData` only, never raw records.** Matches the scope
    doc's Phase E prompt verbatim ("receives computed numbers only and may
-   not see raw records") and root `CLAUDE.md` rule 4. See decision 10 for
+   not see raw records") and the repo's ground rules. See decision 10 for
    how this gets verified, not just assumed.
 
 2. **Model-calling layer: one Messages API call, no tools.** A

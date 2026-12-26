@@ -13,7 +13,7 @@ replaced with placeholders such as `<deal-id-1>`. The original scope notes
 and build runbook were internal and are not published; where this log
 cites them, it says so.
 
-Governing rules: `CLAUDE.md` at the repo root.
+Governing rules: the ground rules in the root `CONTRIBUTING.md`.
 
 ---
 
@@ -1688,7 +1688,7 @@ the doc describes.)
     the old `viableAt`), yet it reported `value: 40, floor: true,
     tier: 'degraded'` — never `viable`, no matter how much real volume an
     org has. **Fixed (with explicit user sign-off — `rubric.ts` thresholds
-    are otherwise protected, see this repo's root `CLAUDE.md`):**
+    are otherwise protected, see this repo's root `CONTRIBUTING.md`):**
     `viableAt: 60 -> 40`, `degradedAt: 25 -> 20`, with a comment noting the
     calibration is ceiling-aware pending a CLI flag for larger samples.
     Re-verified: `volume` (`value: 40, floor: true`) now reads exactly

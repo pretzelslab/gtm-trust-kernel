@@ -3,9 +3,10 @@
  * a non-technical (sales-leader) reader. Every string here is either a fixed
  * template literal or a fixed string selected by a pure function of already-
  * computed data (verdicts, dimensions) — no model call anywhere in this
- * file, per root CLAUDE.md rule 5 ("no model call may influence a computed
- * number") and consistent with docs/STATUS.md's Known Gaps, which notes the
- * separate, still-deferred LLM narrative pass (`narrative.ts`) does not
+ * file, per the ground rules in CONTRIBUTING.md ("no model call may
+ * influence a computed number") and consistent with docs/STATUS.md's
+ * Known Gaps, which notes the separate, still-deferred LLM narrative pass
+ * (`narrative.ts`) does not
  * exist. This module never reads raw record text (notes/activities), only
  * capability verdicts and metric dimensions, so it carries no PII-leak risk
  * either.

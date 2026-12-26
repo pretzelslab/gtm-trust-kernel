@@ -30,7 +30,7 @@
  * value in the org, and that record is skipped.
  *
  * Not part of any package and never imported: the packages keep no CRM
- * write path (CLAUDE.md rule 1). It writes only to the org in .env, and
+ * write path (see CONTRIBUTING.md). It writes only to the org in .env, and
  * aborts unless that org's hostname starts with SEED_REQUIRED_HOST_PREFIX
  * (required; set it in .env to the start of your Developer Edition org's
  * hostname, so the script can't run against any other org).
