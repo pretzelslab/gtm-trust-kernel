@@ -120,7 +120,7 @@ Releases are published from GitHub Actions with npm trusted publishing;
 the steps are in [RELEASING.md](../../../RELEASING.md). **Adapters 0.3.0
 and CLI 0.2.0 were published on 2026-10-04 and 2026-10-05**, each
 dispatched from its release tag (`adapters-v0.3.0`, `cli-v0.2.0`), both
-at commit `94820d4`, both with a provenance attestation that names
+at commit `94820d4` (`1b1bd15` on today's `master`), both with a provenance attestation that names
 `.github/workflows/publish.yml` at that tag in
 `pretzelslab/gtm-trust-kernel`.
 

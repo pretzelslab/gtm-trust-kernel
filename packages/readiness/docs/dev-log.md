@@ -28,7 +28,8 @@ dispatched from its tag at `94820d4` and approved at the environment gate.
   `5c81e7967c4cb0f2647f4b82ee96c7729b3d28e3`, which does **not** match the
   Windows dry-run (`ccf95f5c…`).
 - Both: `gitHead` `94820d4`; SLSA provenance names `publish.yml` at the
-  release tag; CLI depends on `@gtm-trust-kernel/adapters ^0.3.0`.
+  release tag. npm keeps that commit ID; after a later history cleanup the
+  same commit is `1b1bd15` on `master`; CLI depends on `@gtm-trust-kernel/adapters ^0.3.0`.
 - Shasum cause: the published tarball and a local pack extract to identical
   files. `tar -tvzf` shows the only difference is the mode of
   `dist/cli.js` (`-rwxr-xr-x` published, `-rw-r--r--` from Windows);
@@ -109,7 +110,7 @@ score changed. Visual review approved.
 
 Layout only, from the approved plan. No metric, threshold, verdict or
 score changed, and nothing new is sent to the AI summary. Visual review
-approved; committed as 5158a15. CLI 0.2.0 re-packed afterwards (new
+approved; committed as a62f0a4. CLI 0.2.0 re-packed afterwards (new
 shasum in STATUS.md, "Releases"); adapters 0.3.0 unchanged. Part 5 keeps
 the heading "Use cases by CRM object".
 
@@ -201,8 +202,8 @@ locally with `npm run ci`, pushed to `master`, CI green.
 
 | Commit | What |
 |---|---|
-| `0120426` | `decisionView/objects.ts`, `fixActions.ts`, `model.ts` and the model tests: a pure `buildDecisionView(data)`, no report output change |
-| `2d46553` | `decisionView/render.ts`, the `dv-` styles and light and dark colour tokens in `shell.ts`, insertion into both reports, CLI changelog, regenerated sample HTML, render tests |
+| `68834e7` | `decisionView/objects.ts`, `fixActions.ts`, `model.ts` and the model tests: a pure `buildDecisionView(data)`, no report output change |
+| `57dc02e` | `decisionView/render.ts`, the `dv-` styles and light and dark colour tokens in `shell.ts`, insertion into both reports, CLI changelog, regenerated sample HTML, render tests |
 | this entry | plain check labels (`labels.ts`), regenerated samples and screenshots, `docs/DEMO.md` and README text and alt text, STATUS, this log |
 
 **Decisions.**
@@ -243,10 +244,10 @@ Each commit green locally with `npm run ci`, pushed to `master`, CI green.
 
 | Commit | What |
 |---|---|
-| `06c48ed` | README: the calibration ask no longer repeats "anonymised scores"; "Check your data before you buy." closes "How a weak spine shows up". The Mermaid diagram was rendered in the default and dark themes (mermaid-cli) and left unchanged |
-| `4dafaab` | Flaky `salesforce.tokenCache.test.ts` fixed (below) |
-| `d0e2e4f` | `buildReportData` takes an optional `generatedAt` (default now), so committed samples regenerate byte for byte. No CLI flag |
-| `95f346d` | `packages/demo` (private, not in `lint:pack`): `npm run demo:kernel`, committed samples and screenshots in `docs/demo/`, 9 tests. The kernel package gets an exports map for the two modules the demo imports |
+| `72a6076` | README: the calibration ask no longer repeats "anonymised scores"; "Check your data before you buy." closes "How a weak spine shows up". The Mermaid diagram was rendered in the default and dark themes (mermaid-cli) and left unchanged |
+| `90fc3b0` | Flaky `salesforce.tokenCache.test.ts` fixed (below) |
+| `0f6ff5d` | `buildReportData` takes an optional `generatedAt` (default now), so committed samples regenerate byte for byte. No CLI flag |
+| `4fee114` | `packages/demo` (private, not in `lint:pack`): `npm run demo:kernel`, committed samples and screenshots in `docs/demo/`, 9 tests. The kernel package gets an exports map for the two modules the demo imports |
 | this entry | `docs/DEMO.md`, the screenshots in the README's "Try it in 2 minutes", STATUS, this log |
 
 **The token cache flake.** Root cause: every `SalesforceAdapter`, in every
@@ -294,17 +295,17 @@ is private and not part of either npm package.
 
 ## README story, 2026-10-03
 
-Merged to `master` through PR #5 (merge commit `f1219f7`); the PR's CI
+Merged to `master` through PR #5 (merge commit `3e5a98b`); the PR's CI
 and `master` CI after the merge were green. Each commit green locally
 with `npm run ci`.
 
 | Commit | What |
 |---|---|
-| `8527b00` | Plain report: the enablement use case is "pitch and objection-handling answers" (was "answers drawn from past deals"); CLI CHANGELOG |
-| `76a7ff4` | ARCHITECTURE.md: the seven invariants, two examples and the kernel's known gaps (from the README); contract-suite paragraph corrected |
-| `bff580e` | README rewritten for RevOps and enablement readers: H1 "CRM Data Readiness Scan" |
-| `bbf8010` | `.github/ISSUE_TEMPLATE/calibration-scores.yml`: dropdowns and checkboxes only |
-| `0b41920` | CLI README: same opening, verdict-words table, calibration link |
+| `d5edf32` | Plain report: the enablement use case is "pitch and objection-handling answers" (was "answers drawn from past deals"); CLI CHANGELOG |
+| `fe7951b` | ARCHITECTURE.md: the seven invariants, two examples and the kernel's known gaps (from the README); contract-suite paragraph corrected |
+| `865530d` | README rewritten for RevOps and enablement readers: H1 "CRM Data Readiness Scan" |
+| `306ab1f` | `.github/ISSUE_TEMPLATE/calibration-scores.yml`: dropdowns and checkboxes only |
+| `4893bc1` | CLI README: same opening, verdict-words table, calibration link |
 | this entry | STATUS (`untrusted_text_ratio` is built), this log |
 
 **Decisions (approved by the maintainer):**
@@ -333,13 +334,13 @@ batch.
 
 | Commit | What |
 |---|---|
-| `ae07fd3` | Outcome-first top: headline, outcome chain, outcome map, seller-journey Mermaid diagram, "Measure the outcome"; CLI README opening |
-| `7387afa` | "One data spine, every GTM motion" and "Governance and canonical standards"; old "Why this matters" bullets folded in |
-| `1c93da5` | STATUS: Phase 5 backlog (five candidate checks) |
-| `ffaa0b4` | `--fail-on blocked` (and the bare flag) also matches anything the plain report shows as "Not ready yet": `showsAsNotReady()` in `plainSummary.ts`, used by `failOn.ts`; help text, CLI README (workaround dropped), CHANGELOG, salesforce-setup |
-| `12e12d0` | Motions grouped (new business, existing customers, win-back); section order: outcome map, spine, verdict table, governance, who it's for; cadence "before each AI rollout, then quarterly" |
-| `38ddfc5` | STATUS: five more Phase 5 titles |
-| `28883ab` | Technical review fixes: abridged excerpt; cross-system checks "rated blocked" on live orgs; undeclared activity capture is "not measured"; retries cover 429 and 503 |
+| `4cd0838` | Outcome-first top: headline, outcome chain, outcome map, seller-journey Mermaid diagram, "Measure the outcome"; CLI README opening |
+| `f267529` | "One data spine, every GTM motion" and "Governance and canonical standards"; old "Why this matters" bullets folded in |
+| `3015adf` | STATUS: Phase 5 backlog (five candidate checks) |
+| `f03ab30` | `--fail-on blocked` (and the bare flag) also matches anything the plain report shows as "Not ready yet": `showsAsNotReady()` in `plainSummary.ts`, used by `failOn.ts`; help text, CLI README (workaround dropped), CHANGELOG, salesforce-setup |
+| `14533d2` | Motions grouped (new business, existing customers, win-back); section order: outcome map, spine, verdict table, governance, who it's for; cadence "before each AI rollout, then quarterly" |
+| `e8067ab` | STATUS: five more Phase 5 titles |
+| `36cfb25` | Technical review fixes: abridged excerpt; cross-system checks "rated blocked" on live orgs; undeclared activity capture is "not measured"; retries cover 429 and 503 |
 
 **Test assertions changed (approved by the maintainer):**
 - `packages/cli/test/failOn.exit.test.ts`: the demo's bare `--fail-on`
@@ -375,12 +376,12 @@ with `npm run ci` and GitHub CI green.
 
 | Commit | What |
 |---|---|
-| `426c896` | L6: retry with backoff in `SalesforceAdapter` (`retry.ts`); daily `REQUEST_LIMIT_EXCEEDED` becomes `rate_limit` |
-| `97c7c1c` | L5: `CrmAdapter.preflight?()`; Salesforce checks token, API version, object and field access against `SALESFORCE_READS` |
-| `475ae0f` | L5: `npm run report -- --live` runs the preflight first (`runPreflight`, `PreflightError`); one stderr line per retry wait |
-| `832ae7d` | L10: the org's daily usage from `Sforce-Limit-Info` (or `/limits`); `rateLimit.remaining/reserve/source`; stop at the reserve |
-| `ee8d12b` | L10: the plan's quota line uses the calls left; a run that doesn't fit stops before any read (`QuotaError`) |
-| `148796b` | L3: `.env` from the folder the command ran in (`INIT_CWD`), then the repo root; stderr names which |
+| `78af85e` | L6: retry with backoff in `SalesforceAdapter` (`retry.ts`); daily `REQUEST_LIMIT_EXCEEDED` becomes `rate_limit` |
+| `889054c` | L5: `CrmAdapter.preflight?()`; Salesforce checks token, API version, object and field access against `SALESFORCE_READS` |
+| `a047b06` | L5: `npm run report -- --live` runs the preflight first (`runPreflight`, `PreflightError`); one stderr line per retry wait |
+| `329c8c8` | L10: the org's daily usage from `Sforce-Limit-Info` (or `/limits`); `rateLimit.remaining/reserve/source`; stop at the reserve |
+| `43a3e09` | L10: the plan's quota line uses the calls left; a run that doesn't fit stops before any read (`QuotaError`) |
+| `c598a66` | L3: `.env` from the folder the command ran in (`INIT_CWD`), then the repo root; stderr names which |
 | this entry | Docs: STATUS, this log, adapters and CLI changelogs, SECURITY, DATA-FLOW, salesforce-setup |
 
 **Decisions (approved by the maintainer):**
@@ -452,16 +453,16 @@ with `npm run ci` and GitHub CI green.
 
 | Commit | What |
 |---|---|
-| `c74a478` | `rubric.ts` header reworded to a neutral protected-file note (comment only) |
-| `53eb498` | `narrativeRequest.ts`: the exact Messages API request, built without the SDK; the client sends exactly what `buildNarrativeRequest()` returns |
-| `f671ba2` | Canary on the narrative request: no seeded record text, hostname or record ids (mock org and fake Salesforce), with a positive control |
-| `dc72188` | `--narrative-preview` (CLI and `npm run report`): prints the request, sends nothing, writes nothing, needs no key |
-| `1921ffd` | Consent for `--narrative`: a terminal prompt, or `--narrative-consent` |
-| `178253b` | Fix: a "no" at the prompt writes the report without the AI summary; in-process "y"/"n" tests with a stubbed model client |
-| `3a6fed5` | Token cache moved to the user's config folder, owner-only (adapters `src/tokenCache.ts`) |
-| `ef66609` | Report banners state what left the machine |
-| `c897e21` | Live reports hide the org hostname by default; `--show-org` includes it |
-| `9c22141` | `docs/DATA-FLOW.md`, linked from the README and SECURITY.md |
+| `2b70267` | `rubric.ts` header reworded to a neutral protected-file note (comment only) |
+| `75c246a` | `narrativeRequest.ts`: the exact Messages API request, built without the SDK; the client sends exactly what `buildNarrativeRequest()` returns |
+| `cc395d5` | Canary on the narrative request: no seeded record text, hostname or record ids (mock org and fake Salesforce), with a positive control |
+| `e2378cc` | `--narrative-preview` (CLI and `npm run report`): prints the request, sends nothing, writes nothing, needs no key |
+| `f0ede44` | Consent for `--narrative`: a terminal prompt, or `--narrative-consent` |
+| `fd1e0bc` | Fix: a "no" at the prompt writes the report without the AI summary; in-process "y"/"n" tests with a stubbed model client |
+| `7e3160f` | Token cache moved to the user's config folder, owner-only (adapters `src/tokenCache.ts`) |
+| `f68d941` | Report banners state what left the machine |
+| `0eebaf5` | Live reports hide the org hostname by default; `--show-org` includes it |
+| `bb8fd3c` | `docs/DATA-FLOW.md`, linked from the README and SECURITY.md |
 
 **Decisions (approved by the maintainer):**
 - **Consent flag** is `--narrative-consent` (not `--yes`). It applies to
